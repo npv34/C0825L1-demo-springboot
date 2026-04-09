@@ -22,11 +22,7 @@ public class UserService {
 
     public List<UserDTO> findAll() {
         List<User> list = userRepository.findAll();
-        List<UserDTO> userDTOs = new ArrayList<>();
-        for (User user : list) {
-            userDTOs.add(new UserDTO(user.id, user.email, user.firstName, user.lastName));
-        }
-       return userDTOs;
+        return userMapper.toUserDTOs(list);
     }
 
     public void deleteById(Long id) {
