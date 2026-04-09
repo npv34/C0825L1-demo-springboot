@@ -5,15 +5,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>User Manager</title>
 </head>
 
 <body>
     <div layout:fragment="content">
-        <div class="d-sm-flex align-items-center justify-content-between mb-4">
+        <div class="d-flex align-items-center justify-content-between mb-4">
             <h1 class="h3 mb-0 text-gray-800">User Manager</h1>
+            <form class="form-inline" th:action="@{/admin/users/search}" method="get">
+                <input type="text" class="form-control" name="keyword" placeholder="Search" th:value="${keyword}">
+                <button type="submit" class="btn btn-primary">Search</button>
+            </form>
+            <a th:href="@{/admin/users/create}" class="d-none d-sm-inline-block btn btn-sm btn-success shadow-sm"><i
+                  class="fas fa-plus fa-sm text-white-50"></i> Create User</a>
         </div>
         <div class="col-xl-12 col-lg-12">
+             <nav th:if="${!users.isEmpty()}" aria-label="Page navigation example">
+                    <ul class="pagination">
+                        <li class="page-item"><a class="page-link" href="#">Previous</a></li>
+                        <li th:each="pageNumber : ${#numbers.sequence(1, totalPages)}" class="page-item" th:classappend="${pageNumber == page + 1 ? 'active' : ''}">
+                            <a class="page-link" th:href="@{/admin/users(page=${pageNumber}, size=${size})}" th:text="${pageNumber}"></a></li>
+                        <li class="page-item"><a class="page-link" href="#">Next</a></li>
+                    </ul>
+                </nav>
             <div class="card shadow mb-4">
                 <table class="table">
                     <thead>
@@ -26,8 +40,10 @@
                         </tr>
                     </thead>
                     <tbody>
-
-                        <tr th:each="user, iterStat : ${users}">
+                        <tr th:if="${users.isEmpty()}">
+                            <td colspan="5" class="text-center">No users found</td>
+                        </tr>
+                        <tr th:unless="${users.isEmpty()}" th:each="user, iterStat : ${users}">
                             <th scope="row" th:text="${iterStat.index + 1}"></th>
                             <td th:text="${user.firstName}"></td>
                             <td th:text="${user.lastName}"></td>
@@ -39,6 +55,7 @@
                         </tr>
                     </tbody>
                 </table>
+               
             </div>
         </div>
     </div>

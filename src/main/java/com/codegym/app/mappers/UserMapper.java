@@ -1,5 +1,6 @@
 package com.codegym.app.mappers;
 
+import com.codegym.app.dto.CreateUserDTO;
 import com.codegym.app.dto.UserDTO;
 import com.codegym.app.entities.User;
 
@@ -19,6 +20,10 @@ public class UserMapper {
 
     public UserDTO toUserDTO(User user) {
         return modelMapper.map(user, UserDTO.class);
+    }
+
+    public User toUser(CreateUserDTO userDTO) {
+        return modelMapper.map(userDTO, User.class);
     }
 
     public List<UserDTO> toUserDTOs(List<User> users) {
