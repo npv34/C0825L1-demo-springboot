@@ -24,6 +24,7 @@ dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-webmvc'
     implementation("nz.net.ultraq.thymeleaf:thymeleaf-layout-dialect:3.0.0")
     implementation("org.modelmapper:modelmapper:3.1.1")
+    implementation("org.springframework.boot:spring-boot-starter-security")
     runtimeOnly 'com.mysql:mysql-connector-j'
     implementation("org.projectlombok:lombok")
     annotationProcessor 'org.projectlombok:lombok:1.18.22'
